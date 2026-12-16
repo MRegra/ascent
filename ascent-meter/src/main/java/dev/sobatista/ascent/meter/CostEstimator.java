@@ -18,15 +18,7 @@ public final class CostEstimator {
     }
 
     public long estimate(RequestSpec spec) {
-        double sumRatio = 0;
-        int n = 0;
-        for (RequestMetrics m : store.all()) {
-            if (m.strategy().equals(spec.strategy()) && m.boxArea() > 0) {
-                sumRatio += (double) m.weight() / m.boxArea();
-                n++;
-            }
-        }
-        double perCell = n > 0 ? sumRatio / n : defaultCostPerCell;
+        double perCell = store.averageCostPerCell(spec.strategy()).orElse(defaultCostPerCell);
         return Math.max(1, Math.round(perCell * spec.boxArea()));
     }
 }
