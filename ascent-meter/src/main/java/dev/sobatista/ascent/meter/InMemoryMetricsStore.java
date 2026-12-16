@@ -39,13 +39,13 @@ public final class InMemoryMetricsStore implements MetricsStore {
     }
 
     /** Number of recorded samples for a strategy (0 if none). */
-    public synchronized long sampleCount(String strategy) {
+    synchronized long sampleCount(String strategy) {
         Totals t = totals.get(strategy);
         return t == null ? 0 : t.count;
     }
 
     /** How many strategies have a running total; bounded by the number of distinct strategies, not requests. */
-    public synchronized int trackedStrategies() {
+    synchronized int trackedStrategies() {
         return totals.size();
     }
 }

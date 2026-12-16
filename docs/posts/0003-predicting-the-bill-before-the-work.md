@@ -35,6 +35,8 @@ public long estimate(RequestSpec spec) {
 }
 ```
 
+*Update (2026-12-16): since F-3100 the store keeps per-strategy running totals; the estimator reads `averageCostPerCell(strategy)` — same mean, O(1).*
+
 Keyed by strategy, because BFS, DFS and A* have genuinely different costs per cell — A* is guided and expands fewer
 nodes; BFS fans out. One average each, learned separately.
 
