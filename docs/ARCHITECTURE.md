@@ -66,7 +66,7 @@ because the solver's own types live in a different `Class` inside the instrument
 
 ## Why the seams are where they are
 
-`RequestSpec`/`Measured` (primitives and a cost), `Cloud` (the provider), and `MetricsStore` (the history) are the
+`RequestSpec`/`Measured` (primitives and a cost), `Cloud` (the provider), and `MetricsStore` (the running per-strategy totals) are the
 interfaces everything plugs into. Swapping the local simulator for real EC2, or the classloader for a `-javaagent`, or
 the per-cell estimator for a regression, is a new implementation of one seam — the rest doesn't move. That's how the
 roadmap items land without a rewrite.

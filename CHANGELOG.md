@@ -6,6 +6,9 @@ All notable changes to Ascent are documented here. The format follows
 
 ## [Unreleased]
 ### Changed
+- `MetricsStore` keeps running per-strategy totals instead of an unbounded request history: `all()` is replaced by
+  `averageCostPerCell(strategy)`, so `CostEstimator.estimate` is O(1) and memory no longer grows per request. Estimates
+  are unchanged. The now-unused `RequestMetrics` record is removed.
 - Dependency updates move from Dependabot to self-hosted Renovate (`renovate.json`, weekly grouped PRs; GitHub Dependabot
   security alerts stay on).
 
